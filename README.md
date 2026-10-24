@@ -1,5 +1,10 @@
 # TVM-SYCL: a SYCL 2020 backend for Apache TVM v0.21
 
+**Privacy update (2026-10-24).** Repository history and both version tags have
+been sanitized. Existing users should make a fresh clone. Measured results are
+preserved; raw profiler containers were replaced by the retained CSV exports
+and sanitized SQLite evidence. See [PRIVACY.txt](PRIVACY.txt) for the scope.
+
 This repository contains the source overlay, experiment entry points, raw
 records, derived summaries, and generated figures for a SYCL 2020 backend for
 Apache TVM v0.21.

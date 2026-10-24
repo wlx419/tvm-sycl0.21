@@ -1,0 +1,54 @@
+Public artifact privacy processing -- 2026-10-24
+
+The main branch and the v1.0/v2.0 tag histories were rewritten to remove
+workstation and session identifiers. Commit IDs changed. The tags still identify
+the corresponding backend versions and experiment records after sanitation.
+Upstream provenance, license notices, academic attribution, model definitions,
+kernel sources, tuning schedules and measured numerical results are retained.
+
+What was sanitized
+
+* Personal account-directory prefixes became /opt/tvm-sycl-artifact, an example
+  installation root. These historical experiment scripts still need their
+  installation and output paths configured for the machine running them.
+* Hostnames, SSH endpoint addresses, account names and GPU UUIDs in records were
+  replaced with generic labels or documentation-only addresses. These replacement
+  values are not measured hardware identifiers or usable connection details.
+* Shell scripts now select the original device ordinal (0 or 1) rather than a
+  workstation-specific UUID. Timing-window checks resolve the selected device's
+  UUID at run time. GPU_UUID can select a different device where supported.
+* Repository author/committer/tagger email addresses use the maintainer's GitHub
+  noreply address. Academic attribution and upstream author credits remain.
+* The two historical tar.gz archives were rebuilt with empty owner/group names,
+  zero owner/group IDs and normalized archive timestamps; their member contents
+  received the same path/identifier sanitation.
+
+Profiler evidence
+
+The six proprietary .nsys-rep captures were removed from public history because
+their embedded session environments cannot be reliably sanitized as plain text.
+The existing CSV exports remain available. Five existing SQLite exports were
+rebuilt from logical tables, removing session environments, host/network metadata,
+process/thread inventories, captured stdout, unused strings and GPU identifiers.
+
+Every retained CUPTI activity and PROFILER_OVERHEAD row was compared with its
+original row and preserved exactly. Referenced kernel and API names were also
+preserved exactly. Rebuilding the databases removes old deleted-page contents;
+each rebuilt database passed SQLite integrity_check.
+
+No experiments were rerun as part of this privacy update. Sanitized exports
+represent the same measurements; they intentionally omit workstation/session
+metadata. The original capture containers and Git recovery bundle are retained
+outside this public repository.
+
+Reusing an existing checkout
+
+Create a fresh clone after this history rewrite. Old clones and old revision
+links can retain the former identifiers; do not push old branches or tags back
+into this repository. Updating Git refs does not erase copies already downloaded
+or cached by another party.
+
+Before publishing additional records, inspect archive metadata, profiler
+containers, SQLite tables, command output and Git author information as well as
+plain-text files. The ignore rules block several common private file formats,
+but are not a substitute for inspecting an artifact before publication.

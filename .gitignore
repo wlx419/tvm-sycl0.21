@@ -17,3 +17,30 @@ build/
 Thumbs.db
 *.swp
 *~
+
+# Private workstation state and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+.ssh/
+.aws/
+.claude/
+.codex/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+*service-account*.json
+
+# Raw profiler containers can include complete SSH/session environments.
+# Publish reviewed CSV exports and rebuilt, sanitized SQLite databases instead.
+*.nsys-rep
+*.ncu-rep
+
+# Local recovery copies must not be uploaded.
+backups/
+*.bundle
