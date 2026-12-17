@@ -34,8 +34,8 @@ Each change is listed with the switch that restores the v1 behaviour in
 [`source_overlay/README.md`](source_overlay/README.md). The v2.0 scripts are in
 [`experiments/round2/`](experiments/round2/README.md) and their results in
 [`results/round2/`](results/round2/README.md); the v1 material below is unchanged. On the RTX 4090,
-ResNet-18 B1 tuned with equal budgets and identical settings runs at 1.03-1.06x of TVM-CUDA
-(v1: 2.61x), the seven-model sweep at 0.99-1.09x for the ResNets, and the launch-bound compact
+ResNet-18 B1 tuned under equal budgets and common search settings runs at 1.03-1.06x of TVM-CUDA
+(v1: 2.61x; candidate timing uses a device-synchronized host timer on SYCL and event timing on CUDA, while final model latency uses a common synchronized wall-time protocol), the seven-model sweep at 0.99-1.09x for the ResNets, and the launch-bound compact
 models at 1.06-2.14x without and 1.10-1.26x with command graphs; built against DPC++ v7.1.1, the
 compact models run at 1.06-1.11x without graphs.
 
@@ -118,8 +118,8 @@ reported as portability, correctness, and batch-robustness evidence.
   in which both backends run from one `libtvm.so`, together with the LayerNorm
   math-lowering diagnostics and generated AMDGPU ISA that explain why the
   Transformer and ViT-style points have no valid HIP baseline.
-- `results/alternative_paths_4090/` contains the IREE timing audit and the
-  verified oneDNN NVIDIA vendor-backend comparison.
+- `results/alternative_paths_4090/` contains the IREE timing audit (`alternative_path_timing_audit.md`) and the
+  verified oneDNN NVIDIA vendor-backend comparison (`onednn_nvidia_comparison_20260811/`).
 - `source_overlay/` contains the TVM v0.21 files changed for SYCL code
   generation, runtime execution, target registration, Relax routing, and
   MetaSchedule integration.
